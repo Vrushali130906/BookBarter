@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookBarter - Share Books, Build Community</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-book"></i>
+                <span>BookBarter</span>
+            </div>
+            
+            <div class="search-bar">
+                <input type="text" class="search-input" placeholder="Search books, authors, or members...">
+                <div class="search-icon">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="search-filters">
+                    <button class="search-filters-btn" title="Advanced Filters">
+                        <i class="fas fa-filter"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="nav-menu">
+                <a href="#dashboard" class="nav-link active">Dashboard</a>
+                <a href="#library" class="nav-link">My Library</a>
+                <a href="#search" class="nav-link">Find Books</a>
+                <a href="#requests" class="nav-link">Requests</a>
+                <a href="#profile" class="nav-link">Profile</a>
+            </div>
+            
+            <div class="nav-user">
+                    <div class="user-dropdown hidden" id="userDropdown">
+                            <span class="user-name" id="userName">Guest</span>
+                    </div>
+                    <a href="auth.html" class="login-btn" id="loginBtn">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Login
+                    </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Dashboard Overview -->
+        <section id="dashboard" class="dashboard-section">
+            <div class="container">
+                <div class="section-header">
+                    <h1>Welcome back, Vrushali! 📚</h1>
+                    <p>Discover, borrow, and share books with our community</p>
+                    <div class="current-date">Monday, December 16, 2024</div>
+                </div>
+
+                <!-- Enhanced Stats Grid with Progress -->
+                <div class="stats-grid">
+                    <div class="stat-card" id="booksStatCard">
+                        <div class="stat-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="totalBooksCount">0</h3>
+                            <p>Books in Library</p>
+                            <div class="stat-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="booksProgressBar" style="width: 0%"></div>
+                                </div>
+                                <span id="booksProgressText">0% of goal</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="stat-card" id="communityStatCard" style="cursor: pointer;">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="communityMemberCount">0</h3>
+                            <p>Community Members</p>
+                            <div class="stat-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 90%"></div>
+                                </div>
+                                <span id="newMembersText">Click to view members</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reading Progress Section -->
+                <div class="reading-progress-section">
+                    <h2><i class="fas fa-chart-line"></i> Reading Progress</h2>
+                    <div class="reading-progress-grid">
+                        <div class="reading-book">
+                            <div class="book-cover-small">
+                                <img src="https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=150&h=200&fit=crop" alt="Book Cover">
+                            </div>
+                            <div class="reading-details">
+                                <h4>The Great Gatsby</h4>
+                                <p class="author">F. Scott Fitzgerald</p>
+                                <div class="reading-progress-bar">
+                                    <div class="reading-progress-fill" style="width: 65%"></div>
+                                </div>
+                                <span class="progress-text">65% complete • 3 days left</span>
+                            </div>
+                        </div>
+                        <div class="reading-book">
+                            <div class="book-cover-small">
+                                <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?w=150&h=200&fit=crop" alt="Book Cover">
+                            </div>
+                            <div class="reading-details">
+                                <h4>1984</h4>
+                                <p class="author">George Orwell</p>
+                                <div class="reading-progress-bar">
+                                    <div class="reading-progress-fill" style="width: 30%"></div>
+                                </div>
+                                <span class="progress-text">30% complete • 7 days left</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <h2>Quick Actions</h2>
+                    <div class="action-buttons">
+                        <button class="action-btn primary">
+                            <i class="fas fa-plus"></i>
+                            Add New Book
+                        </button>
+                        <button class="action-btn secondary">
+                            <i class="fas fa-bell"></i>
+                            View Requests
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Enhanced Content Grid -->
+                <div class="content-grid">
+                    <!-- Recent Activity -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-clock"></i> Recent Activity</h3>
+                            <a href="#" class="view-all-btn">View All</a>
+                        </div>
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <div class="activity-icon success">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <p><strong>Book returned:</strong> "The Great Gatsby" by F. Scott Fitzgerald</p>
+                                    <span class="activity-time">2 hours ago</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon info">
+                                    <i class="fas fa-info-circle"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <p><strong>New request:</strong> "1984" by George Orwell</p>
+                                    <span class="activity-time">1 day ago</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon warning">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <p><strong>Due soon:</strong> "Pride and Prejudice" due in 2 days</p>
+                                    <span class="activity-time">2 days ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Adding Books Challenges -->
+                <div class="challenges-section">
+                    <h2 style="text-align: center;"><i class="fas fa-medal"></i> Adding Books Challenges</h2>
+                    <div class="challenges-grid">
+                        <!-- Monthly Books Challenge -->
+                        <div class="challenge-card">
+                            <div class="challenge-header">
+                                <h3>Monthly Books Added</h3>
+                                <div class="challenge-progress">
+                                    <span>0/12 books</span>
+                                </div>
+                            </div>
+                            <div class="challenge-bar">
+                                <div class="challenge-fill" style="width: 0%"></div>
+                            </div>
+                            <p>Add 12 books to your library this month</p>
+                            <div class="challenge-reward">
+                                <i class="fas fa-gem"></i>
+                                <span>0/1500 points</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Genre Diversity Challenge -->
+                        <div class="challenge-card">
+                            <div class="challenge-header">
+                                <h3>Genre Diversity</h3>
+                                <div class="challenge-progress">
+                                    <span>0/8 genres</span>
+                                </div>
+                            </div>
+                            <div class="challenge-bar">
+                                <div class="challenge-fill" style="width: 0%"></div>
+                            </div>
+                            <p>Add books from 8 different genres this month</p>
+                            <div class="challenge-reward">
+                                <i class="fas fa-gem"></i>
+                                <span>0/5000 points</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- My Library Section -->
+        <section id="library" class="dashboard-section" style="display: none;">
+            <div class="container">
+                <div class="section-header">
+                    <h1><i class="fas fa-books"></i> My Library</h1>
+                    <p>Manage your book collection</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-book"></i></div>
+                        <div class="stat-content">
+                            <h3>24</h3>
+                            <p>Total Books</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-handshake"></i></div>
+                        <div class="stat-content">
+                            <h3>12</h3>
+                            <p>Currently Lent</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-book-reader"></i></div>
+                        <div class="stat-content">
+                            <h3>5</h3>
+                            <p>Currently Reading</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 40px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                        <h2><i class="fas fa-book-open"></i> My Books</h2>
+                        <button class="action-btn primary" id="addBookBtn">
+                            <i class="fas fa-plus"></i> Add Book
+                        </button>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px;">
+                        <!-- Books will be loaded here from localStorage -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Find Books Section -->
+        <section id="search" class="dashboard-section" style="display: none;">
+            <div class="container">
+                <div class="section-header">
+                    <h1><i class="fas fa-search"></i> Find Books</h1>
+                    <p>Discover books available in your community</p>
+                </div>
+
+                <div style="background: white; padding: 32px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); margin-bottom: 40px;">
+                    <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+                        <input type="text" id="findBooksSearchInput" placeholder="Search by title, author, or ISBN..." style="flex: 1; padding: 14px 16px; border: 2px solid #e5e7eb; border-radius: 12px; font-size: 1rem; min-width: 250px;">
+                        <select id="findBooksGenreFilter" style="padding: 14px 16px; border: 2px solid #e5e7eb; border-radius: 12px; font-size: 1rem; cursor: pointer;">
+                            <option value="">All Genres</option>
+                            <option value="Fiction">Fiction</option>
+                            <option value="Non-Fiction">Non-Fiction</option>
+                            <option value="Mystery">Mystery</option>
+                            <option value="Romance">Romance</option>
+                            <option value="Sci-Fi">Sci-Fi</option>
+                            <option value="Fantasy">Fantasy</option>
+                            <option value="Dystopian">Dystopian</option>
+                            <option value="Satire">Satire</option>
+                        </select>
+                        <button id="findBooksSearchBtn" class="action-btn primary"><i class="fas fa-search"></i> Search</button>
+                    </div>
+                </div>
+
+                <h2 style="margin-bottom: 24px;"><i class="fas fa-star"></i> Available Books Nearby</h2>
+                <div id="availableBooksContainer" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px;">
+                    <!-- Books will be loaded dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Requests Section -->
+        <section id="requests" class="dashboard-section" style="display: none;">
+            <div class="container">
+                <div class="section-header">
+                    <h1><i class="fas fa-exchange-alt"></i> Borrow Requests</h1>
+                    <p>Manage your lending and borrowing requests</p>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-bottom: 40px;">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-inbox"></i></div>
+                        <div class="stat-content">
+                            <h3 id="pendingRequestsCount">0</h3>
+                            <p>Pending Requests</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-paper-plane"></i></div>
+                        <div class="stat-content">
+                            <h3 id="activeBorrowsCount">0</h3>
+                            <p>Active Borrows</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pending Requests Section -->
+                <div class="content-card" style="margin-bottom: 32px;">
+                    <div class="card-header">
+                        <h3><i class="fas fa-inbox"></i> Incoming Requests</h3>
+                        <span id="incomingRequestsBadge" style="background: #667eea; color: white; padding: 4px 12px; border-radius: 12px; font-size: 0.875rem; font-weight: 600;">0</span>
+                    </div>
+                    <div id="incomingRequestsList" style="padding: 20px;">
+                        <div style="text-align: center; padding: 40px; color: #9ca3af;">
+                            <i class="fas fa-inbox" style="font-size: 3rem; margin-bottom: 12px; opacity: 0.3;"></i>
+                            <p>No pending requests</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Active Borrows Section -->
+                <div class="content-card" style="margin-bottom: 32px;">
+                    <div class="card-header">
+                        <h3><i class="fas fa-book-reader"></i> My Active Borrows</h3>
+                        <span id="activeBorrowsBadge" style="background: #10b981; color: white; padding: 4px 12px; border-radius: 12px; font-size: 0.875rem; font-weight: 600;">0</span>
+                    </div>
+                    <div id="activeBorrowsList" style="padding: 20px;">
+                        <div style="text-align: center; padding: 40px; color: #9ca3af;">
+                            <i class="fas fa-book-reader" style="font-size: 3rem; margin-bottom: 12px; opacity: 0.3;"></i>
+                            <p>No active borrows</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sent Requests Section -->
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-paper-plane"></i> Sent Requests</h3>
+                        <span id="sentRequestsBadge" style="background: #f59e0b; color: white; padding: 4px 12px; border-radius: 12px; font-size: 0.875rem; font-weight: 600;">0</span>
+                    </div>
+                    <div id="sentRequestsList" style="padding: 20px;">
+                        <div style="text-align: center; padding: 40px; color: #9ca3af;">
+                            <i class="fas fa-paper-plane" style="font-size: 3rem; margin-bottom: 12px; opacity: 0.3;"></i>
+                            <p>No sent requests</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section id="profile" class="dashboard-section" style="display: none;">
+            <div class="container">
+                <div class="section-header">
+                    <h1><i class="fas fa-user-circle"></i> My Profile</h1>
+                    <p>Manage your account settings and preferences</p>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 32px;">
+                    <div class="content-card">
+                        <div style="padding: 32px; text-align: center;">
+                            <div style="width: 120px; height: 120px; border-radius: 50%; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; font-size: 3rem; color: white;">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <h2 id="profileName" style="margin-bottom: 8px;">User</h2>
+                            <p id="profileEmail" style="color: #6b7280; margin-bottom: 20px;">user@email.com</p>
+                            <button class="action-btn primary" style="width: 100%;">Edit Profile</button>
+                        </div>
+                    </div>
+
+                    <div class="content-card">
+                        <div style="padding: 32px;">
+                            <h3 style="margin-bottom: 24px;"><i class="fas fa-cog"></i> Account Settings</h3>
+                            
+                            <div style="margin-bottom: 24px;">
+                                <label style="display: block; margin-bottom: 8px; font-weight: 500;">Full Name</label>
+                                <input type="text" id="settingsName" style="width: 100%; padding: 12px; border: 2px solid #e5e7eb; border-radius: 8px;">
+                            </div>
+
+                            <div style="margin-bottom: 24px;">
+                                <label style="display: block; margin-bottom: 8px; font-weight: 500;">Email Address</label>
+                                <input type="email" id="settingsEmail" style="width: 100%; padding: 12px; border: 2px solid #e5e7eb; border-radius: 8px;">
+                            </div>
+
+                            <div style="margin-bottom: 24px;">
+                                <label style="display: block; margin-bottom: 8px; font-weight: 500;">Location</label>
+                                <input type="text" id="settingsLocation" placeholder="Enter your city" style="width: 100%; padding: 12px; border: 2px solid #e5e7eb; border-radius: 8px;">
+                            </div>
+
+                            <div style="margin-bottom: 24px;">
+                                <label style="display: block; margin-bottom: 8px; font-weight: 500;">Bio</label>
+                                <textarea id="settingsBio" placeholder="Tell us about yourself..." style="width: 100%; padding: 12px; border: 2px solid #e5e7eb; border-radius: 8px; min-height: 100px; resize: vertical;"></textarea>
+                            </div>
+                            
+                            <div style="margin-bottom: 24px;">
+                                <label style="display: block; margin-bottom: 8px; font-weight: 500;">Password</label>
+                                <button onclick="showChangePasswordModal()" style="
+                                    padding: 12px 20px;
+                                    background: white;
+                                    color: #667eea;
+                                    border: 2px solid #667eea;
+                                    border-radius: 8px;
+                                    font-weight: 600;
+                                    cursor: pointer;
+                                    transition: all 0.2s;
+                                    font-family: 'Inter', sans-serif;
+                                " onmouseover="this.style.background='#667eea'; this.style.color='white'" onmouseout="this.style.background='white'; this.style.color='#667eea'">
+                                    <i class="fas fa-key"></i> Change Password
+                                </button>
+                            </div>
+
+                            <button class="action-btn primary" id="saveProfileBtn" onclick="saveProfileChanges(); return false;">Save Changes</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>BookBarter</h4>
+                    <p>Connecting readers through the love of books</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#dashboard">Dashboard</a></li>
+                        <li><a href="#library">My Library</a></li>
+                        <li><a href="#search">Find Books</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#help">Help Center</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 BookBarter. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
